@@ -277,11 +277,91 @@ def suma2(lista: list[int], total:int) -> list[int]:
 
 
 
-def cuadrado(n:int) ->list[list]:
-    matriz = []
-    i = 1
-    while len(matriz) * n < n:
-        matriz.append(i)
+def cuadrado(n:int) ->list[list[int]]:
+    fila = list(range(1, n + 1))
+    res = [fila]
+    i = 2
+    while i <= n:
+        fila = fila[-1:] + fila[:-1]
+        res.append(fila)
         i +=1
-    
-    return matriz
+    return res
+
+
+
+
+
+
+
+
+
+
+
+
+
+"""
+def es_consecutiva(secuencias: list[int]) -> bool:
+    i = 1
+    while i < len(secuencias):
+        if secuencias[i - 1] + 1 != secuencias[i]:
+            return False
+        i += 1
+    return True
+"""
+
+def es_consecutiva(lista: list[int]) -> bool:
+    lista2 = list(range(lista[0], lista[-1] + 1))
+    return lista == lista2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+def interpretar_codigos(codigos: list[str]) -> list[int]:
+    i, res = 0, []
+    while i < len(codigos):
+        op, num = codigos[i].split(":")
+        num = int(num)
+        match op:
+            case "SUMA":
+                num += 1
+            case "RESTA":
+                num -= 1
+            case "DOBLE":
+                num *= 2
+        res.append(num)
+        i +=1
+    return res
+
+
+
+
+
+
+
+
+
+
+
+
+
+def enteros_cubiertos(lista: list[tuple[int, int]]) -> int:
+    i = 0
+    nueva = []
+    while i < len(lista):
+        n1, n2 = lista[i]
+        comprobar = list(range(n1, n2 + 1))
+        if comprobar not in nueva:
+            nueva.append(comprobar)
+        i += 1
+    return len(nueva)
