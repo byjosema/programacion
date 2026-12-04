@@ -360,8 +360,17 @@ def enteros_cubiertos(lista: list[tuple[int, int]]) -> int:
     nueva = []
     while i < len(lista):
         n1, n2 = lista[i]
-        comprobar = list(range(n1, n2 + 1))
-        if comprobar not in nueva:
-            nueva.append(comprobar)
+        j = 0
+        while j < len(range(n1, n2 + 1)):
+            if n1 + j not in nueva:
+                nueva.append(n1 + j)
+            j += 1
         i += 1
     return len(nueva)
+
+"""
+print(enteros_cubiertos([(80, 81), (1, 2), (9, 11)]))
+"""
+"""
+print(enteros_cubiertos([(3, 6), (4, 6), (5, 6)]))
+"""
