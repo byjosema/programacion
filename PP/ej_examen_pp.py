@@ -360,11 +360,18 @@ def enteros_cubiertos(lista: list[tuple[int, int]]) -> int:
     nueva = []
     while i < len(lista):
         n1, n2 = lista[i]
+<<<<<<< HEAD
         j = 0
         while j < len(range(n1, n2 + 1)):
             if n1 + j not in nueva:
                 nueva.append(n1 + j)
             j += 1
+=======
+        while n1 <= n2:
+            if n1 not in nueva:
+                nueva.append(n1)
+            n1 += 1
+>>>>>>> f217f15 (4/12/2026)
         i += 1
     return len(nueva)
 
@@ -373,4 +380,72 @@ print(enteros_cubiertos([(80, 81), (1, 2), (9, 11)]))
 """
 """
 print(enteros_cubiertos([(3, 6), (4, 6), (5, 6)]))
+<<<<<<< HEAD
 """
+=======
+"""
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+def particiones_crecientes(xs: list[int]) -> list[list[int]]:
+    if xs == []:
+        return []
+    i = 1
+    res = []
+    elem = [xs[0]]
+    while i < len(xs):
+        if xs[i] > xs[i - 1]:
+            elem.append(xs[i])
+        else:
+            res.append(elem)
+            elem = [xs[i]]
+        i += 1
+    res.append(elem)
+    return res
+"""
+print(particiones_crecientes([1,2,3,1,2,0,5]))
+"""
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+def ahorcado(intento: str) -> None:
+    solucion = "INFORMATICA"
+    i = 0
+    res = ""
+    if solucion == intento:
+        print("¡Enhorabuena!")
+    while i < len(solucion):
+        if solucion[i]  in intento:
+            print(solucion[i], end="")
+        else:
+             print("_", end="")
+        i += 1
+ahorcado("MATEMATICAS")
+>>>>>>> f217f15 (4/12/2026)
