@@ -130,5 +130,112 @@ def nota_curso() -> None:
 """
 Escribir un programa que pida como entrada un número decimal y lo muestre redondeado al entero más próximo.
 """
-n = float(input("Introduce un numero: "))
-print(round(n))
+def redondeo():
+    n = float(input("Introduce un numero: "))
+    print(round(n))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"""
+Un economista te ha encargado un programa para realizar cálculos con el IVA. El
+programa debe solicitar la base imponible y el IVA que se debe aplicar. Muestra en
+pantalla el importe correspondiente al IVA y al total.
+"""
+def calculos_iva(base_imponible: float, iva: int) -> None:
+    """
+    La funcion sirve para saber cuanto va a perder después de aplicar el
+    iva
+    
+    Args:
+        base_imponible(float):  Es el valor inicial del producto
+        iva(int): Es el impuesto que le vamos a aplicar a la base imponible
+        
+    Returns:
+        print(cant_iva, cant_total)
+    """
+    cant_iva = base_imponible * (iva / 100)
+    cant_total = base_imponible - cant_iva
+    print(cant_iva, cant_total)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+"""
+Escribe un programa que tome como entrada un número entero e indique qué cantidad
+hay que sumarle para que el resultado sea múltiplo de 7. Un ejemplo:
+A 2 hay que sumarle 5 para que el resultado (2 + 5 = 7) sea múltiplo de
+7.
+A 13 hay que sumarle 1 para que el resultado (13 + 1 = 14) sea múltiplo de 7.
+"""
+def mult_siete(num: int) -> int:
+    """
+    Este programa recibe un numero y nos dice cuanto hay que sumarle a dicho numero
+    para ser multiplo de 7
+    
+    Args:
+        num(int): El numero que debemos saber si es multiplo de 7 y cuanto le queda
+    
+    Returns:
+        return cont
+    """
+    aux = True
+    cont = 0
+    while aux == True:
+        if num % 7 == 0:
+            return cont
+        cont += 1
+        num += 1
+print(mult_siete(2))
+
+
+
+
+
+
+
+
+
+
+
+
+"""
+Modifica el ejercicio anterior para que, indicando dos números n y m, diga qué cantidad
+hay que sumarle a n para que sea múltiplo de m.
+"""
+def mult_m(n: int, m: int) -> int:
+    """
+     Este programa recibe un numero y nos dice cuanto hay que sumarle a dicho numero
+    para ser multiplo de 7
+    
+    Args:
+        n(int): El numero que debemos saber si es multiplo de m y cuanto le queda para serlo.
+        m(int): Es el numero que queremos comprobar si el otro es multiplo
+    
+    Returns:
+        return cont
+    """
+    aux = True
+    cont = 0
+    while aux == True:
+        if n % m == 0:
+            return cont
+        cont += 1
+        n += 1
