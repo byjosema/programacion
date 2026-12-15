@@ -70,4 +70,5 @@ def segundo_mayor(numeros: list[int]) -> int | None:
     i = 0
     while i < len(lista):
         aux = lista[i]
+        
         i += 1
