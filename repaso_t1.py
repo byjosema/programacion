@@ -62,13 +62,75 @@ None
 """
 
 def segundo_mayor(numeros: list[int]) -> int | None:
-    if len(lista) < 2:
-        return None
-    
-    aux = 0
-    mayor = 0
+    """
+    Devuelve el segundo valor distinto más grande de una lista.
+
+    Args:
+        numeros: Lista de enteros a analizar.
+
+    Returns:
+        El mayor valor estrictamente menor que el máximo, o None si
+        hay menos de 2 elementos o todos son iguales.
+    """
+    mayor = None
+    seg_mayor = None
     i = 0
-    while i < len(lista):
-        aux = lista[i]
-        
+
+    while i < len(numeros):
+        if mayor is None or numeros[i] > mayor:
+            seg_mayor = mayor
+            mayor = numeros[i]
+        elif numeros[i] < mayor and (seg_mayor is None or numeros[i] > seg_mayor):
+            seg_mayor = numeros[i]
         i += 1
+
+    return seg_mayor
+
+
+
+
+
+
+
+
+
+
+
+
+"""
+Escribir en Python una función pura llamada comprimir_cadena con la siguiente signatura:
+comprimir_cadena(texto: str) -> str
+que reciba una cadena de caracteres y la devuelva comprimida indicando cada carácter
+seguido del número de veces consecutivas que aparece. Si el carácter aparece una sola
+vez, también se incluirá el 1.
+>>> comprimir_cadena("aaabbcdddda")
+'a3b2c1d4a1'
+>>> comprimir_cadena("")
+''
+"""
+
+def comprimir_cadena(texto: str) -> str:
+    """
+    Comprime una cadena indicando cada carácter y sus repeticiones seguidas.
+
+    Args:
+        texto: Cadena a comprimir.
+
+    Returns:
+        Cada carácter seguido del número de veces consecutivas que
+        aparece, o una cadena vacía si el texto está vacío.
+    """
+    caracteres = list(texto)
+    resultado = ""
+    contador = 1
+    i = 0
+
+    while i < len(caracteres):
+        if i + 1 < len(caracteres) and caracteres[i] == caracteres[i + 1]:
+            contador += 1
+        else:
+            resultado += caracteres[i] + str(contador)
+            contador = 1
+        i += 1
+
+    return resultado
